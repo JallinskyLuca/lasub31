@@ -51,7 +51,7 @@ Las camisetas se muestran en `#camisetas` con dos conjuntos (negra y blanca) y c
 
 Completá los datos del torneo y los partidos cuando estén confirmados. Los campos vacíos muestran estados pendientes. Las fechas usan el formato `AAAA-MM-DD` y los horarios corresponden a Argentina.
 
-Los partidos con `estado: 'jugado'` aparecen en la pestaña Jugados. Si se completan `golesSub31` y `golesRival` con números, se muestra el resultado. El campo opcional `goleadores` agrega debajo del partido el resumen de autores informado por el club.
+Los partidos con `estado: 'jugado'` aparecen en la pestaña Jugados, ordenados por jornada de mayor a menor y con el número de fecha como referencia, aunque tengan un día de calendario cargado. Si se completan `golesSub31` y `golesRival` con números, se muestra el resultado. El campo opcional `goleadores` agrega debajo del partido el resumen de autores informado por el club. Los próximos partidos conservan el orden por día de calendario.
 
 El fixture 2026 tiene cargadas las 11 fechas aportadas por el club. Las primeras siete figuran como victorias de La Sub 31; las fechas 8 a 11 están programadas entre el 28 de noviembre y el 19 de diciembre de 2026. Todos los partidos se disputan en La Maderera, Ramos Mejía; los horarios siguen pendientes.
 

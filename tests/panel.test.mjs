@@ -132,20 +132,35 @@ test('panel: ingreso, selección de partido y guardado desde el formulario', asy
   const saved = await readContent(env.store); assert.equal(saved.content.partidos[7].golesSub31, 4); assert.match(w.document.querySelector('#feedback').textContent, /publicados/);
   dom.window.close();
 });
-test('web pública: carga de novedades, filtros y textos seguros sin HTML ejecutable', async () => {
+test('web pública: novedades ordenadas por jornada, filtros y textos seguros', async () => {
   const dom = new JSDOM(await readFile('web/index.html', 'utf8'), { url: cfg.origin, runScripts: 'outside-only' });
   const w = dom.window;
   const content = structuredClone(seed);
+  content.partidos[7] = { ...content.partidos[7], estado: 'jugado', sub31Primero: true, golesSub31: 1, golesRival: 0, goleadores: 'Emiliano Recanatti' };
   content.tabla.resumen = '<img src=x onerror=alert(1)>';
   content.tabla.imagen = '/api/sub31/image/11111111-1111-4111-8111-111111111111';
   content.tabla.puesto = '2.º';
-  w.clubData = {}; w.renderFixture = filter => { w.lastFilter = filter; };
+  w.matchMedia = () => ({ matches: false, addEventListener() {} });
   w.AbortSignal.timeout = () => undefined;
   w.fetch = async () => ({ ok: true, json: async () => content });
-  w.eval(await readFile('web/live-content.js', 'utf8'));
+  w.eval((await Promise.all(['web/club-data.js', 'web/script.js', 'web/live-content.js'].map(path => readFile(path, 'utf8')))).join('\n'));
+  // La actualización online debe conservar la pestaña que el visitante eligió.
+  w.document.querySelector('[data-fixture-filter="jugados"]').click();
   await new Promise(resolve => setTimeout(resolve, 10));
-  assert.equal(w.clubData.partidos.length, 11);
-  assert.equal(w.lastFilter, 'proximos');
+  const rows = [...w.document.querySelectorAll('#fixture-list .match-row')];
+  assert.deepEqual(rows.map(row => row.querySelector('.match-date strong').textContent), ['08', '07', '06', '05', '04', '03', '02', '01']);
+  assert.equal(rows[0].querySelector('.match-date span').textContent, 'Fecha');
+  assert.equal(rows[0].querySelector('h4').textContent, 'La Sub 31 vs. Ciudadela FC');
+  assert.equal(rows[1].querySelector('h4').textContent, 'La Sub 31 vs. Otto FC');
+  assert.equal(rows[0].querySelector('.match-result').textContent, '1 – 0');
+  assert.equal(rows[0].querySelector('.match-scorers').textContent, 'Goles: Emiliano Recanatti');
+  assert.equal(rows[0].querySelector('.match-opponent').textContent.includes('Fecha 8'), false);
+  assert.equal(w.document.querySelector('[data-fixture-filter="jugados"]').textContent, 'Jugados (8)');
+  w.document.querySelector('[data-fixture-filter="proximos"]').click();
+  const upcoming = [...w.document.querySelectorAll('#fixture-list .match-row')];
+  assert.equal(upcoming.length, 3);
+  assert.deepEqual(upcoming.map(row => row.querySelector('.match-opponent p').textContent), ['Fecha 9', 'Fecha 10', 'Fecha 11']);
+  assert.match(upcoming[0].querySelector('.match-date strong').textContent, /5.*dic/);
   assert.equal(w.document.querySelector('.standings-lead strong').textContent, '2.º');
   const summary = w.document.querySelector('.standings-copy > p:not([class])');
   assert.equal(summary.textContent, content.tabla.resumen); assert.equal(summary.querySelector('img'), null);

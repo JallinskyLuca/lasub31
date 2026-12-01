@@ -264,10 +264,11 @@ function renderFixture(filter) {
   });
   const matches = (clubData.partidos || []).filter(match => (match.estado === 'jugado') === (filter === 'jugados'));
   matches.sort((a, b) => {
+    // Los resultados siguen las jornadas aunque los primeros partidos no tengan día cargado.
+    if (filter === 'jugados') return (b.jornada || 0) - (a.jornada || 0) || (b.fecha || '').localeCompare(a.fecha || '');
     const first = a.fecha || '9999-12-31';
     const second = b.fecha || '9999-12-31';
-    const byDate = filter === 'jugados' ? second.localeCompare(first) : first.localeCompare(second);
-    return byDate || (filter === 'jugados' ? (b.jornada || 0) - (a.jornada || 0) : (a.jornada || 0) - (b.jornada || 0));
+    return first.localeCompare(second) || (a.jornada || 0) - (b.jornada || 0);
   });
   fixtureList.replaceChildren();
   if (!matches.length) {
@@ -281,18 +282,19 @@ function renderFixture(filter) {
     const row = fixtureText('article', 'match-row' + (match.estado === 'jugado' ? ' is-played' : ''), '');
     const dateBlock = fixtureText('div', 'match-date', '');
     const date = /^\d{4}-\d{2}-\d{2}$/.test(match.fecha || '') ? new Date(match.fecha + 'T12:00:00-03:00') : null;
-    if (date && !Number.isNaN(date.getTime())) {
+    const hasDate = date && !Number.isNaN(date.getTime());
+    if (match.jornada && (match.estado === 'jugado' || !hasDate)) {
+      dateBlock.append(fixtureText('span', '', 'Fecha'));
+      dateBlock.append(fixtureText('strong', '', String(match.jornada).padStart(2, '0')));
+    } else if (hasDate) {
       const options = { timeZone: 'America/Argentina/Buenos_Aires' };
       dateBlock.append(fixtureText('strong', '', new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'short', ...options }).format(date)));
       dateBlock.append(fixtureText('span', '', new Intl.DateTimeFormat('es-AR', { weekday: 'long', year: 'numeric', ...options }).format(date)));
-    } else if (match.jornada) {
-      dateBlock.append(fixtureText('span', '', 'Fecha'));
-      dateBlock.append(fixtureText('strong', '', String(match.jornada).padStart(2, '0')));
     } else dateBlock.append(fixtureText('span', '', 'Día a confirmar'));
     const opponent = fixtureText('div', 'match-opponent', '');
     const rival = match.rival || 'Rival a confirmar';
     opponent.append(fixtureText('h4', '', match.sub31Primero === false ? rival + ' vs. La Sub 31' : 'La Sub 31 vs. ' + rival));
-    if (date && match.jornada) opponent.append(fixtureText('p', '', 'Fecha ' + match.jornada));
+    if (hasDate && match.jornada && match.estado !== 'jugado') opponent.append(fixtureText('p', '', 'Fecha ' + match.jornada));
     if (match.instancia) opponent.append(fixtureText('p', '', match.instancia));
     if (match.estado === 'jugado' && match.goleadores) opponent.append(fixtureText('p', 'match-scorers', 'Goles: ' + match.goleadores));
     const place = fixtureText('div', 'match-place', '');
