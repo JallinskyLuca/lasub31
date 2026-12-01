@@ -205,7 +205,11 @@ h3 { font-size: 22px; font-weight: 800; line-height: 1.3; letter-spacing: -.035e
 .footer-top nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; }
 .footer-top nav a { display: inline-flex; align-items: center; min-height: 40px; }
 .footer-top nav a:hover { color: var(--gold); }
-.footer-bottom { display: flex; justify-content: space-between; gap: 24px; padding-block: 20px 24px; border-top: 1px solid var(--line); font-size: 12px; }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 20px 24px; border-top: 1px solid var(--line); font-size: 12px; }
+.footer-credit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-left: auto; font-size: 14px; }
+.footer-credit a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--white); font-weight: 700; }
+.footer-credit img { width: 32px; height: 32px; flex-shrink: 0; object-fit: contain; }
+.footer-credit a:hover { color: var(--gold); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .svg-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .menu-toggle { display: none; }
@@ -341,7 +345,8 @@ h3 { font-size: 22px; font-weight: 800; line-height: 1.3; letter-spacing: -.035e
   .faq summary { min-height: 78px; font-size: 14px; }
   .footer-top { grid-template-columns: 1fr; gap: 25px; padding-block: 35px; }
   .footer-top nav { grid-template-columns: repeat(2, 1fr); }
-  .footer-bottom { flex-direction: column; gap: 9px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 9px; }
+  .footer-credit { margin-left: 0; }
 }
 @media (max-width: 480px) {
   .kit-stage { display: flex; flex-direction: column; aspect-ratio: auto; overflow: visible; background: transparent; }

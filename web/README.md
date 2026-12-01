@@ -63,7 +63,7 @@ Para publicar esta versión, conservá juntos todos los archivos de la carpeta `
 
 ## Patrocinadores
 
-La sección incluye a Raíces Verdes (Mates Exclusivos) y GEB (Soluciones Digitales), con los logos originales aportados por el club. Los archivos se encuentran en `assets/patrocinador-raices-verdes.png` y `assets/patrocinador-geb.png`. No se asignaron enlaces de marca sin confirmar. El botón para nuevas propuestas de patrocinio dirige al Instagram de La Sub 31; podés cambiar su destino en `index.html`.
+La sección incluye a Raíces Verdes (Mates Exclusivos) y GEB (Soluciones Digitales), con los logos originales aportados por el club. Los archivos se encuentran en `assets/patrocinador-raices-verdes.png` y `assets/patrocinador-geb.png`. El logo de GEB y el crédito de desarrollo del footer enlazan a `https://gebsolucionesdigitales.com`. El botón para nuevas propuestas de patrocinio dirige al Instagram de La Sub 31; podés cambiar su destino en `index.html`.
 
 ## Actualización manual sin backend
 
